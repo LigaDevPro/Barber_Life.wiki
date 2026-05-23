@@ -1,4 +1,4 @@
-# Barber Life - Sistema  para Barberías
+# Barber Life - Sistema para Barberías
 
 Bienvenido a la documentación oficial de Barber Life. Este proyecto surge como una solución tecnológica moderna, organizada y escalable para resolver las problemáticas operativas y administrativas que afectan a las barberías tradicionales en su día a día.
 
@@ -6,29 +6,34 @@ El sistema implementa una arquitectura cliente-servidor robusta utilizando Angul
 
 ---
 
-## Índice de Navegación de la Wiki
+## Índice de Contenidos Temáticos
 
-Para conocer en detalle los diferentes aspectos del desarrollo, arquitectura y lógica de negocio del proyecto, seleccioná una de las siguientes secciones:
+Para conocer en detalle los diferentes aspectos abordados durante el diseño, desarrollo e implementación del proyecto, se estructuraron las siguientes secciones en la documentación:
 
-### 1. [Problemática y Contexto del Negocio](Problemática-y-Contexto-del-Negocio)
-*Diagnóstico del mercado real, desafíos de la gestión manual (WhatsApp/papel) e impacto financiero de la desorganización.*
-* **Responsable:** Ignacio Cantoni
+### 1. Problemática y Contexto del Negocio
+* Análisis del mercado tradicional y diagnóstico de las fallas operativas comunes.
+* Impacto del manejo manual de agendas (WhatsApp, papel) en la pérdida de clientes y rentabilidad.
+* Identificación de las demandas de los consumidores modernos en el sector de estética.
 
-### 2. [Gestión de Disponibilidad y Lógica de Horarios](Gestión-de-Disponibilidad-y-Lógica-de-Horarios)
-*Explicación técnica de la entidad HORARIOS, validaciones en el backend y resolución del solapamiento de turnos.*
-* **Responsable:** Fabricio Agustín Gibaut
+### 2. Gestión de Disponibilidad y Lógica de Horarios
+* Lógica de backend para absorber la complejidad de agendas individuales y rangos rotativos.
+* Diseño conceptual de la asignación de franjas horarias y control estricto de disponibilidad.
+* Mecanismos de validación orientados a erradicar la superposición de turnos.
 
-### 3. [Estructura de Datos y Modelado (DER)](Estructura)
-*Diseño del Diagrama Entidad-Relación, definición de tablas clave (Clientes, Barberos, Turnos, Pagos) y normalización.*
-* **Responsable:** Pablo Peralta
+### 3. Estructura de Datos y Modelado (DER)
+* Diseño del Diagrama Entidad-Relación y estructuración de la base de datos relacional.
+* Definición de entidades clave y cardinalidades: Clientes, Barberos, Turnos, Servicios y Pagos.
+* Estrategias de persistencia de datos para asegurar el control histórico y la generación de estadísticas.
 
-### 4. [Arquitectura Tecnológica y Backend](Arquitectura-Tecnológica-y-Backend)
-*Ecosistema de desarrollo: Fundamentos del modelo cliente-servidor, configuración de Python/Django, persistencia en PostgreSQL y contenedorización con Docker.*
-* **Responsables:** Agustín Ceballos & Rodrigo Rojas
+### 4. Arquitectura Tecnológica y Backend
+* Fundamentos y ventajas del patrón arquitectónico Cliente-Servidor en aplicaciones web.
+* Configuración del entorno de desarrollo y lógica de negocio mediante Python y Django.
+* Implementación de base de datos en PostgreSQL y contenedorización del ecosistema con Docker.
 
-### 5. [Frontend e Integraciones Externas](Frontend-e-Integraciones-Externas)
-*Interfaz de usuario interactiva (SPA) desarrollada en Angular y la automatización de cobros mediante la API de Mercado Pago.*
-* **Responsable:** Miguel Scaccia
+### 5. Frontend e Integraciones Externas
+* Desarrollo de la interfaz de usuario interactiva (SPA) y flujos de navegación utilizando Angular.
+* Consumo de servicios de backend y pasarela de automatización de cobros mediante la API de Mercado Pago.
+* Optimización de la experiencia de usuario (UX) para clientes y administradores del local.
 
 ---
 
@@ -42,4 +47,4 @@ Para conocer en detalle los diferentes aspectos del desarrollo, arquitectura y l
 * Miguel Scaccia
 
 ---
-Nota para el lector: Podés usar el menú lateral derecho ("Pages") o los enlaces del índice superior para navegar de forma rápida por los contenidos.
+Nota para el lector: Podés usar el menú lateral derecho ("Pages") para navegar de forma rápida por los contenidos de cada sección listada arriba.
