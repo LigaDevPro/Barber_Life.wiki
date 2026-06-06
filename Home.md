@@ -1,50 +1,135 @@
-# Barber Life - Sistema para Barberías
+# 💈 Barber Life - Sistema Integral para Barberías y Peluquerías
 
-Bienvenido a la documentación oficial de Barber Life. Este proyecto surge como una solución tecnológica moderna, organizada y escalable para resolver las problemáticas operativas y administrativas que afectan a las barberías tradicionales en su día a día.
+Bienvenido a la documentación oficial de **Barber Life**, una plataforma web diseñada para optimizar la gestión operativa y administrativa de barberías y peluquerías mediante la digitalización de turnos, agendas, servicios y pagos.
 
-El sistema implementa una arquitectura cliente-servidor robusta utilizando Angular, Django, Python, PostgreSQL, Docker y la API de Mercado Pago para automatizar procesos críticos como la reserva de turnos, gestión de agendas y pasarela de pagos online.
-
----
-
-## Índice de Contenidos Temáticos
-
-Para conocer en detalle los diferentes aspectos abordados durante el diseño, desarrollo e implementación del proyecto, se estructuraron las siguientes secciones en la documentación:
-
-### 1. Problemática y Contexto del Negocio
-* Análisis del mercado tradicional y diagnóstico de las fallas operativas comunes.
-* Impacto del manejo manual de agendas (WhatsApp, papel) en la pérdida de clientes y rentabilidad.
-* Identificación de las demandas de los consumidores modernos en el sector de estética.
-
-### 2. Gestión de Disponibilidad y Lógica de Horarios
-* Lógica de backend para absorber la complejidad de agendas individuales y rangos rotativos.
-* Diseño conceptual de la asignación de franjas horarias y control estricto de disponibilidad.
-* Mecanismos de validación orientados a erradicar la superposición de turnos.
-
-### 3. Estructura de Datos y Modelado (DER)
-* Diseño del Diagrama Entidad-Relación y estructuración de la base de datos relacional.
-* Definición de entidades clave y cardinalidades: Clientes, Barberos, Turnos, Servicios y Pagos.
-* Estrategias de persistencia de datos para asegurar el control histórico y la generación de estadísticas.
-
-### 4. Arquitectura Tecnológica y Backend
-* Fundamentos y ventajas del patrón arquitectónico Cliente-Servidor en aplicaciones web.
-* Configuración del entorno de desarrollo y lógica de negocio mediante Python y Django.
-* Implementación de base de datos en PostgreSQL y contenedorización del ecosistema con Docker.
-
-### 5. Frontend e Integraciones Externas
-* Desarrollo de la interfaz de usuario interactiva (SPA) y flujos de navegación utilizando Angular.
-* Consumo de servicios de backend y pasarela de automatización de cobros mediante la API de Mercado Pago.
-* Optimización de la experiencia de usuario (UX) para clientes y administradores del local.
+El sistema busca reemplazar los procesos manuales tradicionales, brindando una solución moderna, escalable y accesible tanto para clientes como para propietarios y profesionales del sector.
 
 ---
 
-## Integrantes del Proyecto (LigaDevPro)
+## 🎯 Objetivo del Proyecto
 
-* Ignacio Cantoni
-* Fabricio Agustín Gibaut
-* Agustín Ceballos
-* Pablo Peralta
-* Rodrigo Rojas
-* Miguel Scaccia
+Desarrollar una plataforma web que permita:
+
+- Gestionar reservas de turnos de forma online.
+- Administrar agendas de barberos y peluqueros.
+- Gestionar servicios y precios.
+- Procesar pagos digitales mediante Mercado Pago.
+- Generar estadísticas e información relevante para la toma de decisiones.
+- Mejorar la experiencia de clientes y administradores.
 
 ---
-Nota para el lector: Podés usar el menú lateral derecho ("Pages") para navegar de forma rápida por los contenidos de cada sección listada arriba.
+
+## 🏗️ Arquitectura Tecnológica
+
+El proyecto implementa una arquitectura Cliente-Servidor basada en tecnologías modernas.
+
+### Frontend
+
+- Angular
+- TypeScript
+- HTML5
+- CSS3
+
+### Backend
+
+- Django
+- Python
+
+### Base de Datos
+
+- PostgreSQL
+
+### Infraestructura
+
+- Docker
+
+### Integraciones Externas
+
+- Mercado Pago API
+
+---
+
+## 📚 Documentación del Proyecto
+
+La documentación se encuentra organizada en las siguientes secciones:
+
+### 📖 Análisis del Negocio
+
+- Problemática identificada
+- Contexto del sector
+- Objetivos y alcance
+
+### 📋 Requerimientos
+
+- Requerimientos funcionales
+- Requerimientos no funcionales
+- Historias de usuario
+
+### 🎨 Diseño UX/UI
+
+- Wireframes
+- Mockups
+- Guía de estilos
+
+### 🏗️ Modelado y Arquitectura de Software
+
+- Arquitectura Cliente-Servidor
+- Diagramas de clases
+- Diagramas de secuencia
+- Modelo Entidad-Relación (DER)
+- Diseño de base de datos
+
+### 🧪 Testing
+
+- Casos de prueba
+- Evidencias de validación
+
+### 📅 Gestión del Proyecto
+
+- Product Backlog
+- Sprint Backlog
+- Registro de reuniones
+- Definition of Done
+
+---
+
+## 👥 Equipo de Desarrollo - LigaDevPro
+
+| Integrante | Rol |
+|------------|-----|
+| Ignacio Cantoni | Scrum Master |
+| Agustín Ceballos | Backend |
+| Pablo Peralta | Frontend & UX |
+| Rodrigo Rojas | Backend |
+| Miguel Scaccia | Product Owner |
+| Fabricio Agustín Gibaut | QA & DevOps |
+
+---
+
+## 📈 Estado del Proyecto
+
+- ✅ Análisis del problema
+- ✅ Relevamiento de requerimientos
+- ✅ Diseño de arquitectura
+- ✅ Modelado de base de datos
+- 🔄 Desarrollo de funcionalidades
+- 🔄 Testing e integración
+- ⏳ Despliegue final
+
+---
+
+## 📌 Navegación
+
+Utilice el menú lateral de la Wiki para acceder a cada una de las secciones de documentación del proyecto.
+
+### 🔗 Accesos rápidos
+
+- [Wiki del Proyecto](../../wiki)
+- [Repositorio Principal](../../)
+- [Issues](../../issues)
+- [Project Board](https://github.com/orgs/LigaDevPro/projects/5)
+---
+
+### © LigaDevPro - 2026
+
+Proyecto académico desarrollado para la gestión integral de barberías y peluquerías mediante tecnologías web modernas.
