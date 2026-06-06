@@ -93,6 +93,25 @@ La documentación se encuentra organizada en las siguientes secciones:
 
 ---
 
+# ✅ Definition of Done — Barber Life
+
+La siguiente lista define cuándo una historia de usuario o funcionalidad puede considerarse **"terminada"** en el proyecto Barber Life:
+
+
+## 📌 Criterios generales
+
+- [ ] El código implementa correctamente lo descrito en la historia de usuario.
+- [ ] Se cumplen todos los criterios de aceptación.
+- [ ] El código fue revisado por al menos un integrante del equipo (code review).
+- [ ] La funcionalidad fue probada (pruebas unitarias o manuales).
+- [ ] Está integrada a la rama principal del proyecto (`main`).
+- [ ] No se generan errores en consola ni fallos visibles al usarla.
+- [ ] Se actualizó la documentación, si corresponde.
+- [ ] La interfaz es comprensible y funcional para el usuario final.
+- [ ] La issue en GitHub fue cerrada correctamente y con comentarios claros.
+
+---
+
 ## 👥 Equipo de Desarrollo - LigaDevPro
 
 | Integrante | Rol |
