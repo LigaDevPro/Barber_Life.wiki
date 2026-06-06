@@ -1,9 +1,0 @@
-### ¿Por qué es fundamental esta lógica en el sistema?
-
-En el modelo de administración tradicional de las barberías, la gestión de la disponibilidad del personal es uno de los desafíos operativos más complejos. El desarrollo de una solución automatizada para el control horaria responde a tres factores críticos del negocio:
-
-*   **Evitar la superposición de turnos y pérdidas económicas:** Cuando los turnos se gestionan de forma manual (anotaciones en papel, mensajes de WhatsApp o Instagram), es común que se asignen dos clientes al mismo profesional en el mismo horario. Esto genera desorganización, pérdida de tiempo, estrés laboral y una mala experiencia que deteriora la reputación del negocio.
-*   **Absorber la complejidad de agendas individuales:** En una barbería real, cada profesional maneja dinámicas de trabajo distintas. Un barbero puede trabajar los lunes y miércoles, otro únicamente por la tarde, y otros pueden tomarse días libres o vacaciones. Mantener esta información actualizada manualmente en la mente o en una libreta es propenso a errores constantes.
-*   **Garantizar la integridad de los datos en el backend:** Desde la perspectiva del desarrollo, se necesitaba una estructura relacional que actúe como un filtro estricto. Al implementar la tabla `HORARIOS` conectada a los `BARBEROS`, el sistema valida automáticamente que no se puedan registrar reservas fuera de la jornada laboral o en días inactivos, blindando la lógica del negocio contra fallos humanos antes de que impacten en la base de datos.
-
-En resumen, centralizar la disponibilidad en el código permite transformar una agenda caótica en un proceso automatizado, predecible y escalable.
