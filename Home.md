@@ -112,6 +112,39 @@ La siguiente lista define cuándo una historia de usuario o funcionalidad puede 
 
 ---
 
+### Sistema de branching
+
+Nuestro proyecto utiliza un sistema de ramas basado en Git para organizar el desarrollo de manera eficiente y colaborativa. A continuación, se describen las ramas principales y las ramas individuales de los integrantes del equipo.
+
+Ramas Principales
+
+> main
+
+* Rama principal del proyecto.
+* Contiene el código en producción, es decir, la versión estable y funcional que está disponible para el usuario.
+* Solo se actualiza mediante merges desde la rama develop cuando una versión está lista para ser lanzada.
+* No se permite hacer commits directos en esta rama.
+
+> release
+* Rama intermedia entre `develop` y `main`.  
+* Se crea cuando se decide preparar una nueva versión del proyecto.  
+* Aquí se realizan pruebas finales, ajustes menores y preparación de documentación antes de pasar a producción.  
+* Una vez validada, se hace *merge* a `main` y se genera un **tag de versión** (ejemplo: `v1.0.0`).  
+* También puede recibir *fixes* críticos detectados durante la fase de pruebas antes de liberar la versión.  
+
+> develop
+
+* Rama de integración para el desarrollo activo.
+* Aquí se combinan todas las funcionalidades nuevas y correcciones antes de pasar a producción.
+* Los integrantes del equipo realizan merges desde sus ramas individuales a develop después de revisiones.
+
+### Ramas Individuales
+
+Cada integrante del equipo tiene una rama propia para trabajar en sus tareas asignadas. Estas ramas se crean a partir de develop y se nombran con el nombre del integrante. Una vez completada una funcionalidad, se realiza un pull request hacia develop.
+
+---
+
+
 ## 👥 Equipo de Desarrollo - LigaDevPro
 
 | Integrante | Rol |
