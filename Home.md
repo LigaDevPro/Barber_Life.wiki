@@ -71,13 +71,10 @@ La documentación se encuentra organizada en las siguientes secciones:
 - Mockups
 - Guía de estilos
 
-### 🏗️ Modelado y Arquitectura de Software
+### 🏗️ Gestión de proyecto y Ingeniería de Software
 
-- Arquitectura Cliente-Servidor
-- Diagramas de clases
-- Diagramas de secuencia
 - Modelo Entidad-Relación (DER)
-- Diseño de base de datos
+- Diagrama de Gantt
 
 ### 🧪 Testing
 
