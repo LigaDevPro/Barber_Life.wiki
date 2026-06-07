@@ -21,7 +21,7 @@ Desarrollar una plataforma web que permita:
 
 ## 🏗️ Arquitectura Tecnológica
 
-El proyecto implementa una arquitectura Cliente-Servidor basada en tecnologías modernas.
+El proyecto implementa una arquitectura (Monolito) basada en tecnologías modernas.
 
 ### Frontend
 
