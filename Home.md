@@ -77,11 +77,6 @@ La documentación se encuentra organizada en las siguientes secciones:
 - Diagrama de Gantt
 - Documentación Riesgos y Mantenimiento
 
-### 🧪 Testing
-
-- Casos de prueba
-- Evidencias de validación
-
 ### 📅 Gestión del Proyecto
 
 - Product Backlog
