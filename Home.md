@@ -169,9 +169,9 @@ Utilice el menú lateral de la Wiki para acceder a cada una de las secciones de 
 
 ### 🔗 Accesos rápidos
 
-- [Wiki del Proyecto](../../wiki)
-- [Repositorio Principal](../../)
-- [Issues](../../issues)
+- [Wiki del Proyecto](https://github.com/LigaDevPro/Barber_Life/wiki)
+- [Repositorio Principal](https://github.com/LigaDevPro/Barber_Life)
+- [Issues](https://github.com/LigaDevPro/Barber_Life/issues?q=is%3Aissue%20state%3Aclosed)
 - [Project Board](https://github.com/orgs/LigaDevPro/projects/5)
 ---
 
