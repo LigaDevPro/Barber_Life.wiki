@@ -75,6 +75,7 @@ La documentación se encuentra organizada en las siguientes secciones:
 
 - Modelo Entidad-Relación (DER)
 - Diagrama de Gantt
+- Documentación Riesgos y Mantenimiento
 
 ### 🧪 Testing
 
