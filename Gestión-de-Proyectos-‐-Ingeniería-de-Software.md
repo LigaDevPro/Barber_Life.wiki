@@ -10,4 +10,6 @@ Documento IEEE830 : [plantilla-ieee830.docx](https://docs.google.com/document/d/
 
 Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google.com/spreadsheets/d/1kuQ-T0ovFv_ktzB5SyAFQgujbm7a5Rhy/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
+Poster ABP: https://canva.link/7o6u80uwvuf36v9
+
  
