@@ -12,4 +12,6 @@ Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google
 
 Poster ABP: https://canva.link/7o6u80uwvuf36v9
 
+Modelo ABP: https://docs.google.com/document/d/1wBBRiB29g4KL7PbjBOUU6GCYUlcCKa60/edit?usp=sharing&ouid=107958441327465929449&rtpof=true&sd=true
+
  
