@@ -1,8 +1,8 @@
 ## 📄 LINKS DE ENTREGA
  
-El informe de gestión incluye la problemática detectada, arquitectura del sistema, DER, estructura organizativa, presupuesto, plan de riesgos y Definition of Done.
+El informe de gestión incluye la problemática detectada, Arquitectura del sistema, DER, Estructura organizativa, Presupuesto, Plan de riesgos, Definition of Done, Actores del sistema, Matriz de Trazabilidad, Casos de uso y sus relaciones.
  
-Documento Gestión de Proyectos - Ingeniería de Software : [Documento GDP-INS.docx](https://docs.google.com/document/d/12CI__VDES6NdZudcqrVta0AxElnuwTrM/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
+Documento Gestión de Proyectos - Ingeniería de Software : [Documento GDP-INS.docx](https://docs.google.com/document/d/1sYGFbBgrPHooHnjDEl7BSE7V9MKDW-Th/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
 Diagrama de Gantt : [Diagrama de Gantt.xlsx](https://docs.google.com/spreadsheets/d/1-1rpVG_TN0dvAdmzdq3IxBQVsTqJz8x0/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
