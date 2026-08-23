@@ -1,7 +1,7 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Base de Datos</h1>
-<p>Este documento describe el modelo de base de datos de <strong>Barber Life</strong>,. El diagrama entidad-relación puede consultarse en el siguiente enlace:</p>
+<!--StartFragment--><html><head></head><body><h1>Base de Datos Relacional</h1>
+<p>Este documento describe el modelo de base de datos de <strong>Barber Life</strong>. El diagrama entidad-relación puede consultarse en el siguiente enlace:</p>
 <p>🔗 <a href="https://dbdiagram.io/d/6a80d97dc6a866c90774b1e0">Diagrama Relacional</a></p>
 <p><img src="https://i.ibb.co/qMG6wdD3/Untitled.png" alt="Diagrama Relacional - Barber Life"></p>
 <hr>
