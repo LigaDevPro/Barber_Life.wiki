@@ -20,7 +20,7 @@ estado_pago | pendiente, aprobado, rechazado, reembolsado | Estado del pago
 
 
 <hr>
-<h2>5. Notas de diseño</h2>
+<h2>3. Notas de diseño</h2>
 <ul>
 <li>El modelo separa <code>USUARIOS</code> de <code>BARBEROS</code>/<code>CLIENTES</code> para centralizar autenticación y rol, evitando duplicar campos comunes.</li>
 <li><code>BARBERO_SERVICIO</code> es una tabla intermedia que resuelve la relación N:M entre barberos y servicios, e incorpora además el horario asociado y un precio personalizado por barbero.</li>
@@ -31,27 +31,9 @@ estado_pago | pendiente, aprobado, rechazado, reembolsado | Estado del pago
 
 ---
 
-## 1. Descripción general
+## 4. Tablas
 
-El sistema gestiona turnos de una barbería, con usuarios que pueden ser **administradores**, **barberos** o **clientes**, servicios ofrecibles, horarios de atención por barbero, turnos reservados, pagos asociados y estadísticas diarias de rendimiento.
-
----
-
-## 2. Enums (tipos enumerados)
-
-| Enum | Valores | Uso |
-|---|---|---|
-| `rol_usuario` | `admin`, `barbero` | Rol del usuario dentro del sistema |
-| `estado_usuario` | `activo`, `inactivo` | Estado general de la cuenta |
-| `estado_turno` | `pendiente`, `confirmado`, `completado`, `cancelado` | Estado del ciclo de vida de un turno |
-| `metodo_pago` | `mercado_pago`, `efectivo` | Medio de pago utilizado |
-| `estado_pago` | `pendiente`, `aprobado`, `rechazado`, `reembolsado` | Estado del pago |
-
----
-
-## 3. Tablas
-
-### 3.1 USUARIOS
+### 4.1 USUARIOS
 Tabla base de autenticación/identidad. Tanto barberos como clientes tienen un registro asociado acá.
 
 | Campo | Tipo | Descripción |
@@ -63,7 +45,7 @@ Tabla base de autenticación/identidad. Tanto barberos como clientes tienen un r
 
 ---
 
-### 3.2 BARBEROS
+### 4.2 BARBEROS
 Datos específicos de los usuarios que son barberos.
 
 | Campo | Tipo | Descripción |
@@ -76,7 +58,7 @@ Datos específicos de los usuarios que son barberos.
 
 ---
 
-### 3.3 CLIENTES
+### 4.3 CLIENTES
 Datos específicos de los usuarios que son clientes.
 
 | Campo | Tipo | Descripción |
@@ -89,7 +71,7 @@ Datos específicos de los usuarios que son clientes.
 
 ---
 
-### 3.4 HORARIOS
+### 4.4 HORARIOS
 Disponibilidad horaria de cada barbero.
 
 | Campo | Tipo | Descripción |
@@ -104,7 +86,7 @@ Disponibilidad horaria de cada barbero.
 
 ---
 
-### 3.5 SERVICIOS
+### 4.5 SERVICIOS
 Catálogo de servicios que ofrece la barbería.
 
 | Campo | Tipo | Descripción |
@@ -117,7 +99,7 @@ Catálogo de servicios que ofrece la barbería.
 
 ---
 
-### 3.6 BARBERO_SERVICIO
+### 4.6 BARBERO_SERVICIO
 Tabla intermedia (N:M) que vincula qué servicios ofrece cada barbero, en qué horario y a qué precio personalizado.
 
 | Campo | Tipo | Descripción |
@@ -132,7 +114,7 @@ Tabla intermedia (N:M) que vincula qué servicios ofrece cada barbero, en qué h
 
 ---
 
-### 3.7 TURNOS
+### 4.7 TURNOS
 Reservas realizadas por los clientes.
 
 | Campo | Tipo | Descripción |
@@ -150,7 +132,7 @@ Reservas realizadas por los clientes.
 
 ---
 
-### 3.8 PAGOS
+### 4.8 PAGOS
 Pago asociado a cada turno (relación 1 a 1).
 
 | Campo | Tipo | Descripción |
@@ -167,7 +149,7 @@ Pago asociado a cada turno (relación 1 a 1).
 
 ---
 
-### 3.9 ESTADISTICAS_DIARIAS
+### 4.9 ESTADISTICAS_DIARIAS
 Métricas agregadas de rendimiento por barbero y por día.
 
 | Campo | Tipo | Descripción |
@@ -183,7 +165,7 @@ Métricas agregadas de rendimiento por barbero y por día.
 
 ---
 
-## 4. Relaciones entre tablas
+## 5. Relaciones entre tablas
 
 | Relación | Tipo | Descripción |
 |---|---|---|
@@ -201,7 +183,7 @@ Métricas agregadas de rendimiento por barbero y por día.
 
 ---
 
-## 5. Notas de diseño
+## 6. Notas de diseño
 
 - El modelo separa `USUARIOS` de `BARBEROS`/`CLIENTES` para centralizar autenticación y rol, evitando duplicar campos comunes.
 - `BARBERO_SERVICIO` es una tabla intermedia que resuelve la relación N:M entre barberos y servicios, e incorpora además el horario asociado y un precio personalizado por barbero.
@@ -228,7 +210,7 @@ Agregaciones (ESTADISTICAS_DIARIAS) | Colección propia, poblada por un job/cron
 
 
 <hr>
-<h2>4. Diferencias clave frente al modelo relacional</h2>
+<h2>2. Diferencias clave frente al modelo relacional</h2>
 <ul>
 <li>No existe la tabla intermedia <code>BARBERO_SERVICIO</code>: se resolvió embebiendo <code>servicios_ofrecidos</code> dentro de cada documento de barbero, ya que esa relación siempre se consulta junto al perfil del barbero y no crece de forma independiente.</li>
 <li><code>PAGOS</code> deja de ser una colección propia y pasa a ser un subdocumento de <code>turnos</code>, porque su ciclo de vida está atado 1:1 al turno.</li>
@@ -242,22 +224,9 @@ Este documento describe el modelo de datos no relacional de **Barber Life**, dis
 
 ---
 
-## 1. Criterios de diseño
+## 3. Colecciones
 
-| Criterio | Decisión |
-|---|---|
-| Relación 1:1 (`USUARIOS`↔`BARBEROS`/`CLIENTES`) | **Embebido**: el perfil se guarda dentro del propio documento de usuario |
-| Relación 1:N acotada (`BARBEROS`→`HORARIOS`, `BARBEROS`→`servicios ofrecidos`) | **Embebido** como array dentro de `barberos`, porque un barbero tiene pocos horarios/servicios y siempre se consultan junto con su perfil |
-| Relación 1:1 (`TURNOS`↔`PAGOS`) | **Embebido**: el pago se guarda dentro del turno, porque no tiene sentido consultarlo por separado |
-| Relaciones N:1 que crecen sin límite (`CLIENTES`→`TURNOS`, `BARBEROS`→`TURNOS`) | **Referenciado**: los turnos son una colección propia, con `id_cliente` e `id_barbero` como referencias, porque un cliente puede acumular cientos de turnos |
-| Datos que se repiten en cada turno (nombre del servicio, precio al momento de la reserva) | **Snapshot embebido**: se copia el dato relevante dentro del turno para no perder el histórico si el servicio cambia de precio después |
-| Agregaciones (`ESTADISTICAS_DIARIAS`) | Colección propia, poblada por un job/cron o generada on-demand con el *aggregation framework* |
-
----
-
-## 2. Colecciones
-
-### 2.1 `usuarios`
+### 3.1 `usuarios`
 
 Une lo que antes eran `USUARIOS` + `BARBEROS` o `CLIENTES`. El perfil específico se embebe según el rol.
 
@@ -300,7 +269,7 @@ Une lo que antes eran `USUARIOS` + `BARBEROS` o `CLIENTES`. El perfil específic
 ```
 ---
 
-### 2.2 `servicios`
+### 3.2 `servicios`
 
 Catálogo general de servicios. Se mantiene como colección propia porque es consultado por varios barberos y por el catálogo público.
 
@@ -316,7 +285,7 @@ Catálogo general de servicios. Se mantiene como colección propia porque es con
 
 ---
 
-### 2.3 `turnos`
+### 3.3 `turnos`
 
 Colección central del sistema. Referencia a `usuarios` (cliente y barbero) y embebe una copia (*snapshot*) del servicio y el pago.
 
@@ -350,7 +319,7 @@ Colección central del sistema. Referencia a `usuarios` (cliente y barbero) y em
 
 ---
 
-### 2.4 `estadisticas_diarias`
+### 3.4 `estadisticas_diarias`
 
 Colección de agregados, pensada para lectura rápida en dashboards. Se puede poblar con un job diario o generar dinámicamente con `$group` sobre `turnos`.
 
@@ -369,7 +338,7 @@ Colección de agregados, pensada para lectura rápida en dashboards. Se puede po
 
 ---
 
-## 3. Índices recomendados
+## 4. Índices recomendados
 
 | Colección | Índice | Motivo |
 |---|---|---|
