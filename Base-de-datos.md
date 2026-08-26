@@ -183,13 +183,6 @@ Métricas agregadas de rendimiento por barbero y por día.
 
 ---
 
-## 6. Notas de diseño
-
-- El modelo separa `USUARIOS` de `BARBEROS`/`CLIENTES` para centralizar autenticación y rol, evitando duplicar campos comunes.
-- `BARBERO_SERVICIO` es una tabla intermedia que resuelve la relación N:M entre barberos y servicios, e incorpora además el horario asociado y un precio personalizado por barbero.
-- La relación `TURNOS`–`PAGOS` es 1:1, asumiendo que cada turno genera un único pago (no se contemplan pagos parciales en este modelo).
-- `ESTADISTICAS_DIARIAS` funciona como tabla de agregación para reportes, evitando recalcular métricas sobre `TURNOS` en cada consulta.
-<hr>
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Base de Datos No Relacional (MongoDB)</h1>
