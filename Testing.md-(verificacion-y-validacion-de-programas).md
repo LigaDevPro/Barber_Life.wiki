@@ -33,6 +33,7 @@ A continuación se presentan los artefactos y documentos de prueba generados dur
 - [Casos de Pruebas — Barber Life (Google Sheets)](https://docs.google.com/spreadsheets/d/1rHwTccO6PDEzEKJEwf7A-S_jyi6Byszlh4furdDF_IU/edit?usp=sharing)
 - [Plan de Pruebas — Barber Life (Google Docs)](https://docs.google.com/document/d/1dg9J-clHbRHBnNaeFK72XMScFXutIeO_rqgU-WmFUEM/edit?tab=t.0)
 - [Reporte de Bugs — Barber Life (PDF en Drive)](https://drive.google.com/file/d/1NqkQMmuEykua5kmbd1AzBt14hhFudaEl/view?usp=sharing)
+- [Reporte de Bugs — KANBAN](https://github.com/orgs/LigaDevPro/projects/5)
 
 ---
 
