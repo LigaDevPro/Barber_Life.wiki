@@ -4,7 +4,7 @@
 
 - Ignacio Cantoni
 - Miguel Scaccia
-- Agustin Ceballo
+- Agustin Ceballos
 - Rodrigo Rojas
 - Pablo Peralta
 - Agustin Gibaut
@@ -23,6 +23,16 @@ El presente documento contiene el **Plan de Pruebas (QA)** realizado sobre los f
 La ejecución de las pruebas corresponde al período **16/09/2026 – 17/09/2026**.
 
 El objetivo es verificar el correcto funcionamiento de los principales módulos, la autenticación, la gestión de turnos, la persistencia de datos y los dashboards según el rol del usuario.
+
+---
+
+## Entregables del Proyecto
+
+A continuación se presentan los artefactos y documentos de prueba generados durante el proceso de Aseguramiento de Calidad (QA):
+
+- 📊 [Casos de Pruebas — Barber Life (Google Sheets)](https://docs.google.com/spreadsheets/d/1rHwTccO6PDEzEKJEwf7A-S_jyi6Byszlh4furdDF_IU/edit?usp=sharing)
+- 📄 [Plan de Pruebas — Barber Life (Google Docs)](https://docs.google.com/document/d/1dg9J-clHbRHBnNaeFK72XMScFXutIeO_rqgU-WmFUEM/edit?tab=t.0)
+- 🐞 [Reporte de Bugs — Barber Life (PDF en Drive)](https://drive.google.com/file/d/1NqkQMmuEykua5kmbd1AzBt14hhFudaEl/view?usp=sharing)
 
 ---
 
