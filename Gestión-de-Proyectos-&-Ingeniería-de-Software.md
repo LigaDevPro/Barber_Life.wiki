@@ -6,7 +6,7 @@ Documento Gestión de Proyectos - Ingeniería de Software **(Actualizado Sprint 
 
 Diagrama de Gantt : [Diagrama de Gantt.xlsx](https://docs.google.com/spreadsheets/d/1-1rpVG_TN0dvAdmzdq3IxBQVsTqJz8x0/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
-Documento IEEE830 : [plantilla-ieee830.docx](https://docs.google.com/document/d/1k3-52kS0tuYXPZ_GCPBcCiecoJvdMqyp/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
+Documento IEEE830 : [plantilla-ieee830.docx](https://docs.google.com/document/d/13eqCbX3I6CyFgfh9YpWDvNqP3E7XJbup/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
 Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google.com/spreadsheets/d/1aA6O4HWd8oFfTI2HmvLWdncXlIj1Tlgf/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
