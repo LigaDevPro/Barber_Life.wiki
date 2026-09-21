@@ -28,7 +28,7 @@ El proyecto implementa una arquitectura (Monolito) basada en tecnologías modern
 - Angular
 - TypeScript
 - HTML5
-- CSS3
+- Tailwind v4
 
 ### Backend
 
@@ -156,7 +156,7 @@ Cada integrante del equipo tiene una rama propia para trabajar en sus tareas asi
 - ✅ Análisis del problema
 - ✅ Relevamiento de requerimientos
 - ✅ Diseño de arquitectura
-- 🔄 Modelado de base de datos
+- ✅ Modelado de base de datos
 - 🔄 Desarrollo de funcionalidades
 - 🔄 Testing e integración
 - ⏳ Despliegue final
