@@ -8,7 +8,7 @@ Diagrama de Gantt : [Diagrama de Gantt.xlsx](https://docs.google.com/spreadsheet
 
 Documento IEEE830 : [plantilla-ieee830.docx](https://docs.google.com/document/d/13eqCbX3I6CyFgfh9YpWDvNqP3E7XJbup/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
-Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google.com/spreadsheets/d/1aA6O4HWd8oFfTI2HmvLWdncXlIj1Tlgf/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
+Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google.com/spreadsheets/d/1cFzi8X0K_pkuX0PAnXNJpmyvMmgFk-H3/edit?usp=sharing&ouid=100337128075101414357&rtpof=true&sd=true)
 
 Poster de gestion de proyectos ABP: https://canva.link/7o6u80uwvuf36v9
 
