@@ -93,13 +93,13 @@ La siguiente lista define cuándo una historia de usuario o funcionalidad puede 
 
 ## 📌 Criterios generales
 
-- [ ] El código implementa correctamente lo descrito en la historia de usuario.
+- [x] El código implementa correctamente lo descrito en la historia de usuario.
 - [ ] Se cumplen todos los criterios de aceptación.
-- [ ] El código fue revisado por al menos un integrante del equipo (code review).
-- [ ] La funcionalidad fue probada (pruebas unitarias o manuales).
-- [ ] Está integrada a la rama principal del proyecto (`main`).
+- [x] El código fue revisado por al menos un integrante del equipo (code review).
+- [x] La funcionalidad fue probada (pruebas unitarias o manuales).
+- [x] Está integrada a la rama principal del proyecto (`main`).
 - [ ] No se generan errores en consola ni fallos visibles al usarla.
-- [ ] Se actualizó la documentación, si corresponde.
+- [x] Se actualizó la documentación, si corresponde.
 - [ ] La interfaz es comprensible y funcional para el usuario final.
 - [ ] La issue en GitHub fue cerrada correctamente y con comentarios claros.
 
