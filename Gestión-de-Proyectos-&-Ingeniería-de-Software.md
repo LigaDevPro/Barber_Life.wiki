@@ -12,7 +12,7 @@ Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google
 
 Poster de gestion de proyectos ABP: [Poster ABP](https://drive.google.com/file/d/1S4nYLAKo2bDa_WK9xmEMmQ5EM-4OXUJc/view?usp=sharing)
 
-Modelo de gestion de proyecto ABP: https://docs.google.com/document/d/1wBBRiB29g4KL7PbjBOUU6GCYUlcCKa60/edit?usp=sharing&ouid=107958441327465929449&rtpof=true&sd=true
+Modelo de gestion de proyecto ABP: [Modelo de gestion de proyecto ABP](https://docs.google.com/document/d/1wBBRiB29g4KL7PbjBOUU6GCYUlcCKa60/edit?usp=sharing&ouid=107958441327465929449&rtpof=true&sd=true)
 
 Evidencia Valorativa 4: Gestión de la Configuración y Desarrollo Colaborativo : [PGC.md](https://github.com/LigaDevPro/Barber_Life/blob/main/docs/PGC.md) - [CHANGELOG.md](https://github.com/LigaDevPro/Barber_Life/blob/main/CHANGELOG.md) - [readme.md](https://github.com/LigaDevPro/Barber_Life/blob/main/readme.md)
 
