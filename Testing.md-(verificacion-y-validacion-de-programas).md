@@ -17,7 +17,7 @@ Fabricio Agustín Gibaut participó hasta el Sprint 3 y dejó el equipo.
  
 **Barber Life** es una aplicación web de gestión integral de una barbería (turnos, servicios, pagos, reseñas, notificaciones y estadísticas). El **Plan de Pruebas (QA)** define cómo se verifica y valida el sistema a partir del código de la rama `develop` (`backend/gestion/` y `frontend/src/app/`).
  
-La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En el Sprint 4 se incorporó la automatización en tres capas (backend, API y E2E), el análisis de accesibilidad (WCAG 2.2 AA) y la matriz de trazabilidad extendida. El Plan de Pruebas está en su versión 2.0 (12/10/2026).
+La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En el Sprint 4 se incorporó la automatización en tres capas (backend, API y E2E), el análisis de accesibilidad (WCAG 2.2 AA) y la matriz de trazabilidad extendida. El Plan de Pruebas está en su versión 3.0 (14/10/2026) e incluye el Reporte de Bugs.
  
 ---
  
@@ -50,7 +50,7 @@ Además, la automatización del Sprint 4 cubre RF07–RF12 (servicios, horarios 
  
 ## Resumen de la ejecución manual
  
-32 casos manuales ejecutados el 17/09/2026 (módulos 1 a 5):
+32 casos manuales ejecutados el 17/09/2026, con re-test de evidencia el 15/10/2026 (módulos 1 a 5):
  
 | Resultado | Cantidad |
 |---|---:|
@@ -59,7 +59,7 @@ Además, la automatización del Sprint 4 cubre RF07–RF12 (servicios, horarios 
 | Bloqueados | 0 |
 | **Total** | **32** |
  
-Fallidos: TEST-L-001 (#47), TEST-L-005 (#48), TEST-T-006 (#49) y TEST-T-007 (reserva de turnos, RF10, no implementada en ese momento). Los tres primeros están corregidos en `develop` y re-testeados; la reserva de turnos se implementó después y la cubre TEST-UI-003 (automatizado). Los 16 casos de los módulos 6 a 8 (interfaz, accesibilidad y valores límite) se ejecutaron el 14/10/2026 y están aprobados, para un total de 48 casos en la planilla.
+Fallidos: TEST-L-001 (#47), TEST-L-005 (#48), TEST-T-006 (#49) y TEST-T-007 (reserva de turnos, RF10, no implementada en ese momento). Los tres primeros están corregidos en `develop` y re-testeados; el re-test de TEST-L-001 (email con tilde) se registró con captura el 15/10/2026. La reserva de turnos se implementó después y la cubre TEST-UI-003 (automatizado). Los 16 casos de los módulos 6 a 8 (interfaz, accesibilidad y valores límite) se ejecutaron el 14/10/2026 y están aprobados, para un total de 48 casos en la planilla.
  
 ## 2. Estrategia de automatización
  
