@@ -30,6 +30,7 @@ La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En e
 | Matriz de Trazabilidad extendida (HU → caso → test automatizado → resultado → bug) | [Matriz Trazabilidad](https://docs.google.com/spreadsheets/d/1nl5xzTtTvCRvyk13FkRRCvyF5CGLA6B-lZ803TmNSPU/edit?usp=sharing) |
 | Reporte de Bugs | Sección *Reporte de bugs* del Plan de Pruebas. Seguimiento en [Issues con la etiqueta `bug`](https://github.com/LigaDevPro/Barber_Life/issues?q=is%3Aissue+label%3Abug) |
 | Informe de Accesibilidad | [`docs/accesibilidad/Informe_Accesibilidad.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/accesibilidad/Informe_Accesibilidad.md) |
+| Participación individual (autoría de tests y hallazgos por integrante) | [`docs/Participacion_Individual.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/Participacion_Individual.md) |
 | Tablero Kanban y Milestone | [Proyecto Kanban](https://github.com/orgs/LigaDevPro/projects/5) · Milestone *Sprint 4 - Octubre 2026* |
  
 Los casos de prueba se vinculan con los criterios de aceptación de cada Historia de Usuario en la columna **HU** de la matriz (por ejemplo `TA-BE-001` → US06, criterios de registro de cliente).
@@ -137,29 +138,30 @@ Estado del pipeline: el job de CI ejecuta backend (con cobertura) y el build del
 Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barber_Life/issues/90) (TEST-R-C-010, respuestas de error inconsistentes en perfiles, reseñas y notificaciones), con 2 tests de regresión nuevos (TA-BE-108 y TA-BE-109) y 2 tests de perfiles actualizados.
  
 ## 5. Accesibilidad
-
+ 
 - **Informe completo:** [`docs/accesibilidad/Informe_Accesibilidad.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/accesibilidad/Informe_Accesibilidad.md) (WCAG 2.2 AA, 11 pantallas).
 - **Método:** axe-core en Playwright (0 violaciones críticas o serias en las 11 pantallas, escritorio y celular), Lighthouse (≥ 94 antes y 100 después en escritorio, 100 en celular), checklist manual y recorrido con NVDA (login → solicitar turno).
 - **Hallazgos:** 13 bugs `A11Y-01` a `A11Y-13` con la etiqueta `accessibility`, todos corregidos y verificados. Dos salieron del recorrido manual con NVDA: A11Y-12 (foco al cambiar de ruta) y A11Y-13 (estado de selección con `aria-pressed`).
 - **Issues:** [filtrar por la etiqueta `accessibility`](https://github.com/LigaDevPro/Barber_Life/issues?q=is%3Aissue+label%3Aaccessibility).
 - **Tests automáticos:** `e2e/tests/test_accesibilidad.py` (ACC-01 a ACC-03, 11 pantallas) y `e2e/tests/test_accesibilidad_teclado.py` (ACC-04, ACC-05, A11Y-12, A11Y-13).
-
+### Bugs de accesibilidad corregidos
+ 
 | Bug | Issue | Criterio WCAG |
 |---|---|---|
-| A11Y-01 `<html lang="en">` con contenido en español | [#132](https://github.com/LigaDevPro/Barber_Life/issues/132) | 3.1.1 |
+| A11Y-01 Atributo `lang="en"` en la etiqueta html con contenido en español | [#132](https://github.com/LigaDevPro/Barber_Life/issues/132) | 3.1.1 |
 | A11Y-02 Todas las rutas con el mismo título | [#133](https://github.com/LigaDevPro/Barber_Life/issues/133) | 2.4.2 |
 | A11Y-03 Campos del login sin etiqueta accesible | [#134](https://github.com/LigaDevPro/Barber_Life/issues/134) | 1.3.1, 3.3.2, 4.1.2 |
 | A11Y-04 Errores de campo no anunciados ni asociados | [#135](https://github.com/LigaDevPro/Barber_Life/issues/135) | 3.3.1, 4.1.3 |
 | A11Y-05 Insignia de notificaciones con contraste 3.84:1 | [#137](https://github.com/LigaDevPro/Barber_Life/issues/137) | 1.4.3 |
 | A11Y-06 Nombre accesible sin el texto visible (campanita y avatar) | [#138](https://github.com/LigaDevPro/Barber_Life/issues/138) | 2.5.3 |
 | A11Y-07 Modales sin gestión de foco, Esc ni trampa de Tab | [#140](https://github.com/LigaDevPro/Barber_Life/issues/140) | 2.1.2, 2.4.3 |
-| A11Y-08 Login y registro sin landmark `<main>` | [#141](https://github.com/LigaDevPro/Barber_Life/issues/141) | 1.3.1 |
+| A11Y-08 Login y registro sin landmark `main` | [#141](https://github.com/LigaDevPro/Barber_Life/issues/141) | 1.3.1 |
 | A11Y-09 Logo con `alt` redundante | [#142](https://github.com/LigaDevPro/Barber_Life/issues/142) | 1.1.1 |
 | A11Y-10 Botón "Sí, cancelar turno" con contraste 3.84:1 | [#143](https://github.com/LigaDevPro/Barber_Life/issues/143) | 1.4.3 |
 | A11Y-11 Texto blanco sobre degradado con contraste insuficiente | [#144](https://github.com/LigaDevPro/Barber_Life/issues/144) | 1.4.3 |
 | A11Y-12 Sin gestión del foco al navegar entre vistas | [#145](https://github.com/LigaDevPro/Barber_Life/issues/145) | 2.4.3 |
 | A11Y-13 Opción elegida sin estado anunciado (`aria-pressed`) | [#154](https://github.com/LigaDevPro/Barber_Life/issues/154) | 4.1.2 |
-
+ 
 ## 6. Evidencia del Kanban
  
 <img width="1897" height="840" alt="image" src="https://github.com/user-attachments/assets/5e4111e2-5eef-49fd-a060-22f0487bbbc2" />
@@ -169,9 +171,5 @@ Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barbe
 <img width="247" height="726" alt="image" src="https://github.com/user-attachments/assets/3bbf4dde-f63d-458f-a952-bd0c35f9a0dd" />
 <img width="238" height="738" alt="image" src="https://github.com/user-attachments/assets/88a9b347-88f2-415b-9a96-25078f128e85" />
 <img width="255" height="704" alt="image" src="https://github.com/user-attachments/assets/3551d4c7-fe71-4493-af6e-382a7c3c980a" />
-
-
-
-
 
 
