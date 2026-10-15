@@ -156,7 +156,7 @@ Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barbe
 | A11Y-11 Texto blanco sobre degradado con contraste insuficiente | [#144](https://github.com/LigaDevPro/Barber_Life/issues/144) | 1.4.3 |
 | A11Y-12 Sin gestión del foco al navegar entre vistas | [#145](https://github.com/LigaDevPro/Barber_Life/issues/145) | 2.4.3 |
 | A11Y-13 Opción elegida sin estado anunciado (`aria-pressed`) | [#154](https://github.com/LigaDevPro/Barber_Life/issues/154) | 4.1.2 |
-- **Issues:** [filtrar por la etiqueta `accesibilidad`](https://github.com/LigaDevPro/barber_life/issues?q=is%3Aissue+label%3Aaccesibilidad).
+- **Issues:** [filtrar por la etiqueta `accessibility`](https://github.com/LigaDevPro/barber_life/issues?q=is%3Aissue+label%3Aaccesibilidad).
 - **Tests automáticos:** `e2e/tests/test_accesibilidad.py` (ACC-01 a ACC-03, 11 pantallas) y `e2e/tests/test_accesibilidad_teclado.py` (ACC-04, ACC-05, A11Y-12, A11Y-13).
 
 ## 6. Evidencia del Kanban
