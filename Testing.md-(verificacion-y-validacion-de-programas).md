@@ -137,10 +137,13 @@ Estado del pipeline: el job de CI ejecuta backend (con cobertura) y el build del
 Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barber_Life/issues/90) (TEST-R-C-010, respuestas de error inconsistentes en perfiles, reseñas y notificaciones), con 2 tests de regresión nuevos (TA-BE-108 y TA-BE-109) y 2 tests de perfiles actualizados.
  
 ## 5. Accesibilidad
- 
-- **Informe completo:** [`docs/accesibilidad/Informe_Accesibilidad.md`](https://github.com/LigaDevPro/barber_life/blob/develop/docs/accesibilidad/Informe_Accesibilidad.md) (WCAG 2.2 AA, 11 pantallas).
+
+- **Informe completo:** [`docs/accesibilidad/Informe_Accesibilidad.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/accesibilidad/Informe_Accesibilidad.md) (WCAG 2.2 AA, 11 pantallas).
 - **Método:** axe-core en Playwright (0 violaciones críticas o serias en las 11 pantallas, escritorio y celular), Lighthouse (≥ 94 antes y 100 después en escritorio, 100 en celular), checklist manual y recorrido con NVDA (login → solicitar turno).
-- **Hallazgos:** 13 bugs `A11Y-01` a `A11Y-13` con la etiqueta `accesibilidad`, todos corregidos y verificados. Dos salieron del recorrido manual con NVDA: A11Y-12 (foco al cambiar de ruta) y A11Y-13 (estado de selección con `aria-pressed`).
+- **Hallazgos:** 13 bugs `A11Y-01` a `A11Y-13` con la etiqueta `accessibility`, todos corregidos y verificados. Dos salieron del recorrido manual con NVDA: A11Y-12 (foco al cambiar de ruta) y A11Y-13 (estado de selección con `aria-pressed`).
+- **Issues:** [filtrar por la etiqueta `accessibility`](https://github.com/LigaDevPro/Barber_Life/issues?q=is%3Aissue+label%3Aaccessibility).
+- **Tests automáticos:** `e2e/tests/test_accesibilidad.py` (ACC-01 a ACC-03, 11 pantallas) y `e2e/tests/test_accesibilidad_teclado.py` (ACC-04, ACC-05, A11Y-12, A11Y-13).
+
 | Bug | Issue | Criterio WCAG |
 |---|---|---|
 | A11Y-01 `<html lang="en">` con contenido en español | [#132](https://github.com/LigaDevPro/Barber_Life/issues/132) | 3.1.1 |
@@ -156,8 +159,6 @@ Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barbe
 | A11Y-11 Texto blanco sobre degradado con contraste insuficiente | [#144](https://github.com/LigaDevPro/Barber_Life/issues/144) | 1.4.3 |
 | A11Y-12 Sin gestión del foco al navegar entre vistas | [#145](https://github.com/LigaDevPro/Barber_Life/issues/145) | 2.4.3 |
 | A11Y-13 Opción elegida sin estado anunciado (`aria-pressed`) | [#154](https://github.com/LigaDevPro/Barber_Life/issues/154) | 4.1.2 |
-- **Issues:** [filtrar por la etiqueta `accessibility`](https://github.com/LigaDevPro/barber_life/issues?q=is%3Aissue+label%3Aaccesibilidad).
-- **Tests automáticos:** `e2e/tests/test_accesibilidad.py` (ACC-01 a ACC-03, 11 pantallas) y `e2e/tests/test_accesibilidad_teclado.py` (ACC-04, ACC-05, A11Y-12, A11Y-13).
 
 ## 6. Evidencia del Kanban
  
