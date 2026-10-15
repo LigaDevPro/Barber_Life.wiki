@@ -32,6 +32,7 @@ La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En e
 | Informe de Accesibilidad | [`docs/accesibilidad/Informe_Accesibilidad.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/accesibilidad/Informe_Accesibilidad.md) |
 | Participación individual (autoría de tests y hallazgos por integrante) | [`docs/Participacion_Individual.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/Participacion_Individual.md) |
 | Tablero Kanban y Milestone | [Proyecto Kanban](https://github.com/orgs/LigaDevPro/projects/5) · Milestone *Sprint 4 - Octubre 2026* |
+| POSTER | [PosterABP](https://drive.google.com/file/d/1nbFNXhrZX0DGNTCqafbAiK4d49gmMn6M/view?usp=sharing) |
  
 Los casos de prueba se vinculan con los criterios de aceptación de cada Historia de Usuario en la columna **HU** de la matriz (por ejemplo `TA-BE-001` → US06, criterios de registro de cliente).
  
