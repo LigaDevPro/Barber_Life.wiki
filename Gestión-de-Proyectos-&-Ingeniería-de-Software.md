@@ -19,3 +19,8 @@ Evidencia Valorativa 4: Gestión de la Configuración y Desarrollo Colaborativo 
 Modelo ABP de Ingeniería de Software (Actualizado Evidencia Valorativa 6): [Modelo ABP de Ingeniería de Software](https://docs.google.com/document/d/11MOnoDoR3EvNio_EYEN5S3YNQe51Wc0m/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
 Anexo Modelo Proyecto ABP (Evidencia Valorativa 6): [Anexo Modelo Proyecto ABP](https://docs.google.com/document/d/1iGoEMH2VyvCPWyNULuumIuHArOnxQU-XoJjH6e5klqI/edit?usp=sharing)
+
+Manual de usuario BarberLife : [MDU-BarberLife.pdf](https://drive.google.com/file/d/1GStOI0KGhY4-S_ivE29zMS_NieY9fM00/view?usp=sharing)
+
+Informe de avances Sprint 4 : [Avances-SPRINT4.pdf](https://drive.google.com/file/d/1acATu0eTPDJbJlUyqatbuzAZwH4pGJDR/view?usp=sharing)
+
