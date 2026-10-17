@@ -10,6 +10,8 @@ Formulario de test de usabilidad (SUS) : [Formulario](https://docs.google.com/fo
 
 Planilla de resultados SUS : [Planilla](https://docs.google.com/spreadsheets/d/1BtT-ea0Ve0izuiMXyfOBrilanCkeB1KE04qGNyRBVqE/edit)
 
+POSTER Full Stack II : [Poster ABP](https://drive.google.com/file/d/1ey2PlY5eYLZYBnEgkexVU5aFaTHgXqoN/view?usp=sharing)
+
 ## CONTENIDO DEL ARCHIVO DE FIGMA
 
 | Página | Qué contiene |
