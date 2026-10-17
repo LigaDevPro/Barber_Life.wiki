@@ -141,8 +141,6 @@ Agustín Ceballos | Backend
 Pablo Peralta | Frontend & UX
 Rodrigo Rojas | Backend
 Miguel Scaccia | Product Owner
-Fabricio Agustín Gibaut | QA & DevOps (hasta el Sprint 3)
-
 
 <hr>
 <h2>📈 Estado del Proyecto</h2>
