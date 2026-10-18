@@ -10,7 +10,7 @@ Documento IEEE830 : [plantilla-ieee830.docx](https://docs.google.com/document/d/
 
 Documento Product Backlog : [Plantilla.Product.Backlog.xlsx](https://docs.google.com/spreadsheets/d/10rpPBiECaSX8uJKV5YubG8Sa0j6oJZfj/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
 
-Poster de gestion de proyectos ABP: [Poster ABP](https://drive.google.com/file/d/1S4nYLAKo2bDa_WK9xmEMmQ5EM-4OXUJc/view?usp=sharing)
+Poster de Ingenieria de Software ABP: [Poster ABP](https://drive.google.com/file/d/1S4nYLAKo2bDa_WK9xmEMmQ5EM-4OXUJc/view?usp=sharing)
 
 Modelo de gestion de proyecto ABP: [Modelo de gestion de proyecto ABP](https://docs.google.com/document/d/1wBBRiB29g4KL7PbjBOUU6GCYUlcCKa60/edit?usp=sharing&ouid=107958441327465929449&rtpof=true&sd=true)
 
