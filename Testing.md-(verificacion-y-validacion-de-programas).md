@@ -1,14 +1,17 @@
 # Barber Life — Testing
  
-Punto de entrada único a la documentación de calidad del proyecto. Última actualización: 14/10/2026 (Sprint 4).
+Punto de entrada único a la documentación de calidad del proyecto. Última actualización: 27/10/2026 (cierre del Sprint 4).
  
 ## Integrantes
  
-- Ignacio Cantoni — Scrum Master (coordinación de QA, Plan de Pruebas, planilla, retests y Wiki)
-- Miguel Scaccia — Product Owner (criterios de aceptación y validación de HU)
-- Agustín Ceballos — Backend (tests de catálogo y colección Postman)
-- Rodrigo Rojas — Backend (tests de pagos, reseñas y notificaciones; Newman)
-- Pablo Peralta — Frontend y UX (tests de autenticación y perfiles; `data-testid`, Playwright y accesibilidad)
+- Ignacio Cantoni — Scrum Master (coordinación de QA, Plan de Pruebas, planilla, retests y Wiki; tests de turnos y E2E de accesibilidad)
+- Miguel Scaccia — Product Owner (criterios de aceptación y validación de HU; base de los tests de backend y estructura E2E con Playwright)
+- Agustín Ceballos — Backend (tests de catálogo, perfiles, notificaciones y reseñas, emails, filtros y exportación de turnos, WebSocket)
+- Rodrigo Rojas — Backend (tests de pagos y notificaciones; colección Postman de Autenticación y RBAC)
+- Pablo Peralta — Frontend y UX (tests de autenticación, catálogo, perfiles, foto de perfil y login con Google; colección Postman de Catálogo y turnos; accesibilidad de login y registro)
+ 
+- Autoría verificada con el historial de Git, detallada en [`docs/Participacion_Individual.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/Participacion_Individual.md).
+ 
 Fabricio Agustín Gibaut participó hasta el Sprint 3 y dejó el equipo.
  
 ---
@@ -17,7 +20,7 @@ Fabricio Agustín Gibaut participó hasta el Sprint 3 y dejó el equipo.
  
 **Barber Life** es una aplicación web de gestión integral de una barbería (turnos, servicios, pagos, reseñas, notificaciones y estadísticas). El **Plan de Pruebas (QA)** define cómo se verifica y valida el sistema a partir del código de la rama `develop` (`backend/gestion/` y `frontend/src/app/`).
  
-La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En el Sprint 4 se incorporó la automatización en tres capas (backend, API y E2E), el análisis de accesibilidad (WCAG 2.2 AA) y la matriz de trazabilidad extendida. El Plan de Pruebas está en su versión 3.0 (14/10/2026) e incluye el Reporte de Bugs.
+La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En el Sprint 4 se incorporó la automatización en tres capas (backend, API y E2E), el análisis de accesibilidad (WCAG 2.2 AA) y la matriz de trazabilidad extendida. El Plan de Pruebas está en su versión 3.0 e incluye el Reporte de Bugs.
  
 ---
  
@@ -31,7 +34,7 @@ La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En e
 | Reporte de Bugs | Sección *Reporte de bugs* del Plan de Pruebas. Seguimiento en [Issues con la etiqueta `bug`](https://github.com/LigaDevPro/Barber_Life/issues?q=is%3Aissue+label%3Abug) |
 | Informe de Accesibilidad | [`docs/accesibilidad/Informe_Accesibilidad.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/accesibilidad/Informe_Accesibilidad.md) |
 | Participación individual (autoría de tests y hallazgos por integrante) | [`docs/Participacion_Individual.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/Participacion_Individual.md) |
-| Tablero Kanban y Milestone | [Proyecto Kanban](https://github.com/orgs/LigaDevPro/projects/5) · Milestone *Sprint 4 - Octubre 2026* |
+| Tablero Kanban y Milestone | [Proyecto Kanban](https://github.com/orgs/LigaDevPro/projects/5) · [Milestone *Sprint 4 - Octubre 2026*](https://github.com/LigaDevPro/Barber_Life/milestone/5) |
 | POSTER | [PosterABP](https://drive.google.com/file/d/1nbFNXhrZX0DGNTCqafbAiK4d49gmMn6M/view?usp=sharing) |
  
 Los casos de prueba se vinculan con los criterios de aceptación de cada Historia de Usuario en la columna **HU** de la matriz (por ejemplo `TA-BE-001` → US06, criterios de registro de cliente).
@@ -69,18 +72,18 @@ Se decidió qué automatizar con el checklist de la consigna: ejecución repetit
  
 | Capa de la pirámide | Herramienta | Tests | Código |
 |---|---|---|---|
-| Unitaria / integración (backend) | Django `APITestCase` + coverage.py (PostgreSQL) | 109 | AUT-BE |
-| API | Postman + Newman (2 colecciones) | 75 requests, 124 aserciones | AUT-API |
-| UI / E2E | Playwright + pytest (Page Object Model) + axe-core | 12 (5 flujos y 7 de accesibilidad; los parametrizados por pantalla cuentan una vez) | AUT-E2E, ACC |
-| **Total** | | **196** | |
+| Unitaria / integración (backend) | Django `APITestCase` + coverage.py (PostgreSQL) | 192 (13 archivos) | AUT-BE |
+| API | Postman + Newman (2 colecciones) | 75 requests, 349 aserciones | AUT-API |
+| UI / E2E | Playwright + pytest (Page Object Model) + axe-core | 45 (8 de flujos críticos, 33 de accesibilidad por pantalla y 4 de teclado) | AUT-E2E, ACC |
+| **Total** | | **312** (192 + 75 + 45) | |
  
-La base de la pirámide son los 109 tests de backend (rápidos, corren en cada commit en CI); la capa media cubre el contrato HTTP; en la punta hay pocos E2E de flujos críticos y de accesibilidad.
+La base de la pirámide son los 192 tests de backend (rápidos, corren en cada commit en CI); la capa media cubre el contrato HTTP; en la punta hay pocos E2E de flujos críticos y de accesibilidad.
  
-**Qué se automatizó y por qué**
+#### Qué se automatizó y por qué
 - Backend: reglas de negocio, permisos por rol (RBAC), validaciones, pagos con Mercado Pago simulado, notificaciones. Son repetitivos, deterministas y baratos.
 - API: contrato (códigos HTTP, estructura de respuesta) con casos positivos y negativos, desde afuera.
 - E2E: login, CRUD de servicios, reserva de turno, horarios ya pasados y accesibilidad (axe-core, título e idioma, reflow a 320 px, teclado, foco al cambiar de vista, `aria-pressed`).
-**Qué se dejó manual**
+#### Qué se dejó manual
 - Recorrido con lector de pantalla (NVDA) y revisión visual de contraste: dependen de percepción humana. El recorrido con NVDA está documentado en el Informe de Accesibilidad.
 - Pruebas exploratorias de usabilidad (SUS) y pagos reales con Mercado Pago.
 ## 3. Cómo ejecutar las pruebas
@@ -98,6 +101,10 @@ docker compose exec backend sh -c "coverage run manage.py test gestion && covera
 ```
 Variables: las del `docker-compose.yml`. En CI se usa PostgreSQL 16 como servicio.
  
+**Base de datos de prueba:** los tests no tocan la base de desarrollo. Django crea una base temporal `test_barberlife` en el mismo PostgreSQL al empezar, aplica las migraciones y la elimina al terminar (el usuario `barberlife` del compose tiene permiso para crear bases). Si una corrida se interrumpe y queda una `test_barberlife` colgada, Django pregunta si la borra. MongoDB, Mercado Pago y los emails están simulados (`tests/base.py`, `mail.outbox`), así que no se necesita Mongo ni internet.
+ 
+**Reporte de cobertura (HTML):** para verlo en local: `docker compose exec backend sh -c "coverage run manage.py test gestion && coverage html"` y abrir `backend/htmlcov/index.html`. En CI queda publicado en cada ejecución: [Actions → CI](https://github.com/LigaDevPro/Barber_Life/actions/workflows/ci.yml) → ejecución → *Artifacts* → `reporte-cobertura-backend` (`htmlcov` y `coverage.xml`).
+ 
 ### API con Newman (AUT-API)
 ```bash
 npm install -g newman newman-reporter-html
@@ -106,7 +113,7 @@ newman run AuthRBAC.postman_collection.json -e entorno.local.json -r cli,html,ju
 cd ../catalogo-turnos
 newman run CatalogoTurnos.postman_collection.json -e entorno.local.json -r cli,html,junit,json
 ```
-Requiere la API en `localhost:8000` con `seed_demo`. Cada carpeta guarda su reporte y un `resultados.md`. Detalle completo en [`tests/api/README.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/tests/api/README.md).
+Requiere la API en `localhost:8000` con `seed_demo`. Cada carpeta guarda su reporte (`reporte_newman.html`) y un `resultados.md` que se genera con `python tests/api/generar_resultados.py <carpeta>`. Cada request valida código HTTP, tiempo de respuesta (< 3000 ms), cabecera `Content-Type` y cuerpo JSON. Detalle completo en [`tests/api/README.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/tests/api/README.md).
  
 ### E2E con Playwright (AUT-E2E y ACC)
 ```bash
@@ -118,25 +125,43 @@ playwright install chromium
 python -m pytest -v                   # headless
 python -m pytest -v --headed          # viendo el navegador
 ```
-Variables opcionales: `BASE_URL` (por defecto `http://localhost:4200`), `API_URL` (`http://localhost:8000/api`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Las capturas, videos y traces de los fallos quedan en `e2e/reportes/artefactos/`.
+Variables opcionales: `BASE_URL` (por defecto `http://localhost:4200`), `API_URL` (`http://localhost:8000/api`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+ 
+**Reporte HTML de Playwright:** cada corrida genera `e2e/reportes/reporte_e2e.html` (autocontenido, se abre con el navegador). Las capturas, videos y traces de los fallos quedan en `e2e/reportes/artefactos/`. En CI se publican como artefactos `reporte-playwright` y `reporte-newman` de cada ejecución en [Actions → CI](https://github.com/LigaDevPro/Barber_Life/actions/workflows/ci.yml).
  
 Convenciones: selectores `data-testid` → rol ARIA → texto (sin XPath ni clases CSS); un Page Object por pantalla, sin aserciones; patrón AAA con comentarios; sin `sleep`; cada cliente de prueba se crea por API (hermético).
  
 ## 4. Resultados
  
-Última corrida: 14/10/2026 (13/10/2026 para Newman).
+Última corrida: **27/10/2026** sobre `develop`.
  
 | Suite | Resultado | Evidencia |
 |---|---|---|
-| Backend | **109/109 OK** · cobertura 93 % (umbral de CI: 75 %) | Job *Backend* de CI; artifact `reporte-cobertura-backend` (`coverage.xml`, `htmlcov`) |
-| API — Auth y RBAC | 26 requests, 37 aserciones, **0 fallidas** | `tests/api/auth-rbac/` (`reporte_newman.html`, `resultados.md`) |
-| API — Catálogo y turnos | 49 requests, 87 aserciones, **0 fallidas** | `tests/api/catalogo-turnos/` |
-| E2E (flujos) | **8/8 OK** (login, CRUD de servicios, reserva, horarios pasados) | salida de `pytest -v` |
-| E2E (accesibilidad) | **33/33 + 4/4 OK** (axe, título e idioma, reflow en 11 pantallas; teclado; foco; `aria-pressed`) | salida de `pytest -v` |
+| Backend | **192/192 OK** · cobertura 95 % (umbral de CI: 75 %) | Job *Backend* de CI; artefacto `reporte-cobertura-backend` (`htmlcov`, `coverage.xml`) |
+| API — Auth y RBAC | 26 requests, 115 aserciones, **0 fallidas** | [`tests/api/auth-rbac/`](https://github.com/LigaDevPro/Barber_Life/tree/develop/tests/api/auth-rbac) (`reporte_newman.html`, `resultados.md`) |
+| API — Catálogo y turnos | 49 requests, 234 aserciones, **0 fallidas** | [`tests/api/catalogo-turnos/`](https://github.com/LigaDevPro/Barber_Life/tree/develop/tests/api/catalogo-turnos) |
+| E2E (flujos) | **8/8 OK** (login, CRUD de servicios, reserva, horarios ya pasados) | [`e2e/reportes/reporte_e2e.html`](https://github.com/LigaDevPro/Barber_Life/blob/develop/e2e/reportes/reporte_e2e.html) y artefacto `reporte-playwright` |
+| E2E (accesibilidad) | **33/33 + 4/4 OK** (axe, título e idioma, reflow en 11 pantallas; teclado; foco; `aria-pressed`) | idem |
  
-Estado del pipeline: el job de CI ejecuta backend (con cobertura) y el build del frontend. `docker compose up` levanta el stack completo con un solo comando (corregido en el PR #155 con el `.dockerignore` del frontend). **Newman y Playwright se ejecutan hoy de forma local**; sus reportes están versionados en el repositorio.
+Estado del pipeline: el CI ejecuta en cada Pull Request y push a `develop` o `main` tres trabajos: **Backend** (migraciones al día y suite completa con cobertura mínima del 75 %), **Frontend** (build de Angular) y **API (Newman) y E2E (Playwright)**, que levanta Docker Compose, carga `seed_demo` y corre las dos colecciones y los 45 tests de Playwright. Los reportes de cada ejecución quedan como artefactos. `docker compose up` levanta el stack completo con un solo comando (corregido en el PR #155 con el `.dockerignore` del frontend).
  
-Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barber_Life/issues/90) (TEST-R-C-010, respuestas de error inconsistentes en perfiles, reseñas y notificaciones), con 2 tests de regresión nuevos (TA-BE-108 y TA-BE-109) y 2 tests de perfiles actualizados.
+**Evidencia de la corrida del 27/10/2026** (ejecución del CI sobre `develop`, con los tres trabajos en verde):
+ 
+| Evidencia | Enlace |
+|---|---|
+| Ejecución del CI (log de los tres trabajos) | [Actions → CI, corrida del 27/10/2026](https://github.com/LigaDevPro/Barber_Life/actions/runs/40613573745) |
+| Reporte HTML de Playwright (45 tests) | [Artefacto `reporte-playwright`](https://github.com/LigaDevPro/Barber_Life/actions/runs/40613573745/artifacts/12783759929) · copia versionada: [`e2e/reportes/reporte_e2e.html`](https://github.com/LigaDevPro/Barber_Life/blob/develop/e2e/reportes/reporte_e2e.html) |
+| Reportes de Newman (75 requests, 349 aserciones) | Artefacto `reporte-newman` de la misma [ejecución](https://github.com/LigaDevPro/Barber_Life/actions/runs/40613573745) · copia versionada en `tests/api/*/reporte_newman.html` |
+| Cobertura del backend (95 %) | Artefacto `reporte-cobertura-backend` de la misma [ejecución](https://github.com/LigaDevPro/Barber_Life/actions/runs/40613573745) (`htmlcov/index.html`) |
+| Copia de respaldo de los tres reportes (zip) | [Carpeta de Drive: Reportes (cobertura, Newman y Playwright)](https://drive.google.com/drive/folders/1-HDk2fXviVmj4Q1g3mTB0dWmQ9j6Kmu1) |
+ 
+Los artefactos de Actions requieren iniciar sesión en GitHub y se conservan 90 días; por eso se guarda además una copia en Drive. Los archivos `.html` no se muestran en GitHub: hay que descargarlos y abrirlos en el navegador.
+ 
+Las aserciones de Newman crecieron de 124 a 349 al sumar, a nivel de colección, tres verificaciones comunes a los 75 requests: tiempo de respuesta, cabecera `Content-Type` y cuerpo JSON válido.
+ 
+Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barber_Life/issues/90) (respuestas de error inconsistentes en perfiles, reseñas y notificaciones), corregido por Agustín Ceballos en el PR #156, con 2 tests de regresión nuevos (TA-BE-108 y TA-BE-109) y 2 tests de perfiles actualizados.
+ 
+Los 83 tests agregados el 16/10/2026 (PR #158 a #165: `test_emails`, `test_foto_perfil`, `test_login_google`, `test_turnos_filtros_exportacion` y `test_websocket_notificaciones`) están registrados en la Matriz de trazabilidad con su autor.
  
 ## 5. Accesibilidad
  
@@ -145,6 +170,18 @@ Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barbe
 - **Hallazgos:** 13 bugs `A11Y-01` a `A11Y-13` con la etiqueta `accessibility`, todos corregidos y verificados. Dos salieron del recorrido manual con NVDA: A11Y-12 (foco al cambiar de ruta) y A11Y-13 (estado de selección con `aria-pressed`).
 - **Issues:** [filtrar por la etiqueta `accessibility`](https://github.com/LigaDevPro/Barber_Life/issues?q=is%3Aissue+label%3Aaccessibility).
 - **Tests automáticos:** `e2e/tests/test_accesibilidad.py` (ACC-01 a ACC-03, 11 pantallas) y `e2e/tests/test_accesibilidad_teclado.py` (ACC-04, ACC-05, A11Y-12, A11Y-13).
+ 
+### Criterio WCAG por caso de prueba
+| Caso | Qué verifica | Criterio WCAG |
+|---|---|---|
+| ACC-01 | 0 violaciones críticas o serias de axe-core en cada pantalla | 1.1.1, 1.3.1, 1.4.3, 2.4.x, 4.1.2 (reglas `wcag2a`, `wcag2aa`, `wcag21aa` y `wcag22aa`) |
+| ACC-02 | Título propio por ruta e idioma `es` | 2.4.2, 3.1.1 |
+| ACC-03 | Sin scroll horizontal a 320 px | 1.4.10 |
+| ACC-04 | El foco entra al diálogo y Tab no sale | 2.4.3 |
+| ACC-05 | Esc cierra el diálogo | 2.1.2 |
+| A11Y-12 | El foco pasa al título al cambiar de vista | 2.4.3 |
+| A11Y-13 | La opción elegida se anuncia (`aria-pressed`) | 4.1.2 |
+| Manual (NVDA) | Recorrido login → solicitar turno con lector de pantalla; encontró A11Y-12 y A11Y-13, que axe no detecta | 2.4.3, 4.1.2 |
 ### Bugs de accesibilidad corregidos
  
 | Bug | Issue | Criterio WCAG |
@@ -172,5 +209,3 @@ Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barbe
 <img width="247" height="726" alt="image" src="https://github.com/user-attachments/assets/3bbf4dde-f63d-458f-a952-bd0c35f9a0dd" />
 <img width="238" height="738" alt="image" src="https://github.com/user-attachments/assets/88a9b347-88f2-415b-9a96-25078f128e85" />
 <img width="255" height="704" alt="image" src="https://github.com/user-attachments/assets/3551d4c7-fe71-4493-af6e-382a7c3c980a" />
-
-
