@@ -1,10 +1,10 @@
 # Barber Life — Testing
  
-Punto de entrada único a la documentación de calidad del proyecto. Última actualización: 27/10/2026 (cierre del Sprint 4).
+Punto de entrada único a la documentación de calidad del proyecto. Última actualización: 29/10/2026 (cierre del Sprint 4).
  
 ## Integrantes
  
-- Ignacio Cantoni — Scrum Master (coordinación de QA, Plan de Pruebas, planilla, retests y Wiki; tests de turnos y E2E de accesibilidad)
+- Ignacio Cantoni — Scrum Master (coordinación de QA, Plan de Pruebas, planilla, retests y Wiki; tests de turnos y de métodos no permitidos, y E2E de accesibilidad)
 - Miguel Scaccia — Product Owner (criterios de aceptación y validación de HU; base de los tests de backend y estructura E2E con Playwright)
 - Agustín Ceballos — Backend (tests de catálogo, perfiles, notificaciones y reseñas, emails, filtros y exportación de turnos, WebSocket)
 - Rodrigo Rojas — Backend (tests de pagos y notificaciones; colección Postman de Autenticación y RBAC)
@@ -37,7 +37,7 @@ La ejecución manual del Sprint 3 corresponde al 16/09/2026 – 17/09/2026. En e
 | Tablero Kanban y Milestone | [Proyecto Kanban](https://github.com/orgs/LigaDevPro/projects/5) · [Milestone *Sprint 4 - Octubre 2026*](https://github.com/LigaDevPro/Barber_Life/milestone/5) |
 | POSTER | [PosterABP](https://drive.google.com/file/d/1nbFNXhrZX0DGNTCqafbAiK4d49gmMn6M/view?usp=sharing) |
  
-Los casos de prueba se vinculan con los criterios de aceptación de cada Historia de Usuario en la columna **HU** de la matriz (por ejemplo `TA-BE-001` → US06, criterios de registro de cliente).
+Los casos de prueba se vinculan con los criterios de aceptación de cada Historia de Usuario en la columna **HU** de la matriz (por ejemplo `TA-BE-001` → US06, criterios de registro de cliente). La Matriz tiene cinco hojas: *Matriz Trazabilidad* (los 312 tests, cada uno con su historia, caso manual, resultado, bug y quién lo diseñó), *Trazabilidad inversa* (los 48 casos manuales y los tests que los cubren), *Trazabilidad por HU* (las historias US01 a US21 del Product Backlog con sus casos, tests, resultado y bugs), *Bugs* (defectos, hallazgo de usabilidad y hallazgos de accesibilidad con su Issue) y *Resumen*.
  
 ## Requerimientos funcionales considerados
  
@@ -64,7 +64,21 @@ Además, la automatización del Sprint 4 cubre RF07–RF12 (servicios, horarios 
 | Bloqueados | 0 |
 | **Total** | **32** |
  
-Fallidos: TEST-L-001 (#47), TEST-L-005 (#48), TEST-T-006 (#49) y TEST-T-007 (reserva de turnos, RF10, no implementada en ese momento). Los tres primeros están corregidos en `develop` y re-testeados; el re-test de TEST-L-001 (email con tilde) se registró con captura el 15/10/2026. La reserva de turnos se implementó después y la cubre TEST-UI-003 (automatizado). Los 16 casos de los módulos 6 a 8 (interfaz, accesibilidad y valores límite) se ejecutaron el 14/10/2026 y están aprobados, para un total de 48 casos en la planilla.
+Fallidos: TEST-L-001 (#47), TEST-L-005 (#48), TEST-T-006 (#49) y TEST-T-007 (#197; reserva de turnos, RF10, no implementada en ese momento). Los tres primeros están corregidos en `develop` y re-testeados; el re-test de TEST-L-001 (email con tilde) se registró con captura el 15/10/2026. La reserva de turnos se implementó después y la cubre TEST-UI-003 (automatizado). Los 16 casos de los módulos 6 a 8 (interfaz, accesibilidad y valores límite) se ejecutaron el 14/10/2026 y están aprobados, para un total de 48 casos en la planilla.
+ 
+### Diseñador y ejecutor de los casos manuales
+ 
+Los 32 casos de los módulos 1 a 5 los diseñó y ejecutó Ignacio Cantoni el 17/09/2026. Para el intercambio de roles, el 28/10/2026 otra persona del equipo volvió a ejecutar un caso de cada módulo siguiendo los pasos de la Planilla, y los cinco dieron el resultado esperado:
+ 
+| Caso | Diseñó | Re-ejecutó (28/10/2026) | Estado |
+|---|---|---|---|
+| TEST-G-003 | Ignacio Cantoni | Agustín Ceballos | Aprobado |
+| TEST-L-009 | Ignacio Cantoni | Rodrigo Rojas | Aprobado |
+| TEST-T-003 | Ignacio Cantoni | Pablo Peralta | Aprobado |
+| TEST-DB-001 | Ignacio Cantoni | Miguel Scaccia | Aprobado |
+| TEST-F-004 | Ignacio Cantoni | Miguel Scaccia | Aprobado |
+ 
+La Planilla tiene las columnas *Diseñó*, *Ejecutó* y las de la re-ejecución. En los tests automatizados, quién diseñó cada uno está en la Matriz y en [`docs/Participacion_Individual.md`](https://github.com/LigaDevPro/Barber_Life/blob/develop/docs/Participacion_Individual.md).
  
 ## 2. Estrategia de automatización
  
@@ -159,7 +173,18 @@ Los artefactos de Actions requieren iniciar sesión en GitHub y se conservan 90 
  
 Las aserciones de Newman crecieron de 124 a 349 al sumar, a nivel de colección, tres verificaciones comunes a los 75 requests: tiempo de respuesta, cabecera `Content-Type` y cuerpo JSON válido.
  
-Bug funcional corregido en esta etapa: [#90](https://github.com/LigaDevPro/Barber_Life/issues/90) (respuestas de error inconsistentes en perfiles, reseñas y notificaciones), corregido por Agustín Ceballos en el PR #156, con 2 tests de regresión nuevos (TA-BE-108 y TA-BE-109) y 2 tests de perfiles actualizados.
+### Bugs funcionales y hallazgo de usabilidad
+ 
+| ID | Issue | Caso | Severidad | Corrección |
+|---|---|---|---|---|
+| BUG-001 Login rechazado con email con tilde | [#47](https://github.com/LigaDevPro/Barber_Life/issues/47) | TEST-L-001 | Crítica | PR #94 (Agustín Ceballos); regresión automatizada |
+| BUG-002 Mensaje incorrecto para cuenta inactiva | [#48](https://github.com/LigaDevPro/Barber_Life/issues/48) | TEST-L-005 | Media | PR #96 (Rodrigo Rojas) |
+| BUG-003 Estado inválido devuelve el mensaje del framework | [#49](https://github.com/LigaDevPro/Barber_Life/issues/49) | TEST-T-006 | Media | PR #94 (Agustín Ceballos) |
+| BUG-004 La reserva de turnos (RF10) no estaba implementada | [#197](https://github.com/LigaDevPro/Barber_Life/issues/197) | TEST-T-007 | Crítica | Implementada en los Sprints 3 y 4; cubierta por TEST-UI-003 y los tests de reserva |
+| BUG-005 Respuestas de error inconsistentes en perfiles, notificaciones y reseñas | [#90](https://github.com/LigaDevPro/Barber_Life/issues/90) | TEST-LIM-002, TEST-LIM-005 | Media | PR #156 (Agustín Ceballos), con 2 tests de regresión nuevos (TA-BE-108 y TA-BE-109) y 2 de perfiles actualizados |
+| HALLAZGO Solicitar turno ofrecía horarios de hoy que ya pasaron | [#198](https://github.com/LigaDevPro/Barber_Life/issues/198) | TEST-UI-003 | Baja | Commit `b4b341b` |
+ 
+Los hallazgos de accesibilidad (A11Y-01 a A11Y-13) están en la sección 5.
  
 Los 83 tests agregados el 16/10/2026 (PR #158 a #165: `test_emails`, `test_foto_perfil`, `test_login_google`, `test_turnos_filtros_exportacion` y `test_websocket_notificaciones`) están registrados en la Matriz de trazabilidad con su autor.
  
