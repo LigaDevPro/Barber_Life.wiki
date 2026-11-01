@@ -12,6 +12,8 @@ Diagrama de Gantt : [Diagrama de Gantt](https://docs.google.com/spreadsheets/d/1
 
 Planilla de resultados SUS : [Planilla](https://docs.google.com/spreadsheets/d/1BtT-ea0Ve0izuiMXyfOBrilanCkeB1KE04qGNyRBVqE/edit)
 
+Matriz de Trazabilidad extendida: [Matriz Trazabilidad](https://docs.google.com/spreadsheets/d/1nl5xzTtTvCRvyk13FkRRCvyF5CGLA6B-lZ803TmNSPU/edit?usp=sharing)
+
 POSTER Full Stack II : [Poster ABP](https://drive.google.com/file/d/1ey2PlY5eYLZYBnEgkexVU5aFaTHgXqoN/view?usp=sharing)
 
 ## CONTENIDO DEL ARCHIVO DE FIGMA
