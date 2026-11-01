@@ -8,6 +8,8 @@ Documento Requisitos funcionales : [Documento RF-RNF](https://drive.google.com/f
 
 Formulario de test de usabilidad (SUS) : [Formulario](https://docs.google.com/forms/d/e/1FAIpQLScKxScrdX3R3J9qg0MNvqCxJjDTz_ul6DYxJH_sTmU2Fy8wKw/viewform)
 
+Diagrama de Gantt : [Diagrama de Gantt](https://docs.google.com/spreadsheets/d/1-1rpVG_TN0dvAdmzdq3IxBQVsTqJz8x0/edit?usp=sharing&ouid=107615273479965966277&rtpof=true&sd=true)
+
 Planilla de resultados SUS : [Planilla](https://docs.google.com/spreadsheets/d/1BtT-ea0Ve0izuiMXyfOBrilanCkeB1KE04qGNyRBVqE/edit)
 
 POSTER Full Stack II : [Poster ABP](https://drive.google.com/file/d/1ey2PlY5eYLZYBnEgkexVU5aFaTHgXqoN/view?usp=sharing)
